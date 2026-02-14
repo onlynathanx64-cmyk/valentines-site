@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Question</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="center">
+    <h1 id="question">C-Can you celebrate this Valentine's Day with me sweetheart? :></h1>
+    <div class="buttons">
+      <button onclick="yes()">Absolutely<3</button>
+      <button id="noBtn" onclick="no()">HELL NAW</button>
+    </div>
+  </div>
+
+  <script>
+  function no() {
+    localStorage.setItem("saidNo", "true");
+    location.reload();
+  }
+
+  function yes() {
+    window.location.href = "letter.html";
+  }
+
+  window.onload = function() {
+    if (localStorage.getItem("saidNo")) {
+      document.getElementById("question").innerText = "Press the Yes button, woman. :))";
+      document.getElementById("noBtn").remove();
+    }
+  };
+</script>
+
